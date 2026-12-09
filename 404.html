@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 · 页面不存在</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#0B111E;--surface:#131C2E;--border:#24314A;--text:#F1F5F9;--muted:#94A3B8;--accent:#3B82F6;--cyan:#06B6D4}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#16243C 0%,var(--bg) 55%);color:var(--text);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{max-width:520px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:16px;
+        padding:36px 32px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);text-align:center}
+  .code{font-size:64px;font-weight:800;letter-spacing:-2px;
+        background:linear-gradient(120deg,var(--accent),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;
+        line-height:1}
+  h1{font-size:20px;margin:14px 0 8px}
+  p{color:var(--muted);margin:0 0 24px;font-size:14px}
+  a{display:inline-block;padding:10px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;
+    color:#fff;background:linear-gradient(120deg,var(--accent),var(--cyan));transition:transform .15s,filter .15s}
+  a:hover{transform:translateY(-1px);filter:brightness(1.08)}
+  .path{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#64748B;word-break:break-all;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="code">404</div>
+  <h1>这个页面不存在</h1>
+  <p>链接可能已经改名或拼错了，3 秒后自动回到首页。</p>
+  <a id="back" href="/">返回首页</a>
+  <div class="path" id="path"></div>
+</div>
+<script>
+(function () {
+  // 项目型 Pages 的站点根是 /<repo>/，用户型是 /。按当前 URL 推断，避免写死。
+  var seg = location.pathname.split('/').filter(Boolean);
+  var root = /\.github\.io$/.test(location.hostname) ? '/' + (seg[0] ? seg[0] + '/' : '') : '/';
+  var back = document.getElementById('back');
+  back.href = root;
+  document.getElementById('path').textContent = decodeURIComponent(location.pathname);
+  setTimeout(function () { location.replace(root); }, 3000);
+})();
+</script>
+</body>
+</html>
